@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>索取祕密｜默·Tacet</title>
 <meta name="description" content="默·Tacet 索取祕密：向對方索取一則祕密，產生兩串連結（對方填寫、你取件）。密文在你的公鑰下加密，伺服器只存密文。" />
-<meta name="robots" content="noindex" />
+<meta name="robots" content="noindex, nofollow" />
 <meta name="theme-color" content="#e9e1cd" />
 <meta name="theme-color" content="#1b2030" media="(prefers-color-scheme: dark)" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="索取祕密｜默·Tacet" />
 <meta property="og:description" content="默·Tacet 索取祕密：向對方索取一則祕密，產生兩串連結（對方填寫、你取件）。密文在你的公鑰下加密，伺服器只存密文。" />
-<meta property="og:image" content="https://tacet.ink/og-image.jpg" />
-<meta property="og:image:alt" content="默·Tacet 商標卡：默字、TACET 字樣與標語「一本伺服器連你是誰都不知道的日記」" />
+<meta property="og:image" content="https://tacet.ink/og-sreq-ff76229165.jpg" />
+<meta property="og:image:alt" content="默·Tacet 索取祕密卡：索字、TACET 字樣與文案「向對方索取一則祕密，伺服器只能收到密文」" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:url" content="https://tacet.ink/sreq" />
@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="索取祕密｜默·Tacet" />
 <meta name="twitter:description" content="默·Tacet 索取祕密：向對方索取一則祕密，產生兩串連結（對方填寫、你取件）。密文在你的公鑰下加密，伺服器只存密文。" />
-<meta name="twitter:image" content="https://tacet.ink/og-image.jpg" />
+<meta name="twitter:image" content="https://tacet.ink/og-sreq-ff76229165.jpg" />
 <script>
 /* 明暗偏好前導（2026-09-15，kanban t_44a227eb）：渲染前設 data-theme，零 FOUC。
    讀 localStorage 'tacet_theme'（light|dark）；缺省＝跟隨系統＝不落屬性，
@@ -37,7 +37,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <style>
-:root{--paper-1:#e9e1cd;--ink:#2c3850;--ink-body:#3f4c66;--ink-soft:#5d6a82;--ink-faint:#99a1b3;--line:rgba(44,56,80,0.16);--line-soft:rgba(44,56,80,0.10);--card:#faf6ec;--alert:#a04a3a}
+:root{--paper-1:#e9e1cd;--ink:#2c3850;--ink-body:#3f4c66;--ink-soft:#4f5c75;--ink-faint:#556279;--line:rgba(44,56,80,0.16);--line-soft:rgba(44,56,80,0.10);--card:#faf6ec;--alert:#a04a3a}
 
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:radial-gradient(ellipse 100% 40% at 50% 0%,rgba(255,255,255,0.55) 0%,transparent 60%),var(--paper-1);color:var(--ink);font-family:'Noto Sans TC','Noto Sans JP','Hiragino Sans','Microsoft JhengHei',system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100dvh}
@@ -59,7 +59,7 @@ a{color:var(--ink)}
 .lang-switch .ls-menu button[aria-current="true"]::after{content:'·';font-size:20px;line-height:1}
 main{max-width:640px;margin:0 auto;padding:0 26px}
 .pagehead{padding:6vh 0 3vh}
-.ref-tag{font-size:12.5px;letter-spacing:0.25em;color:var(--ink-soft)}
+.ref-tag{font-size:13px;letter-spacing:0.25em;color:var(--ink-soft)}
 .ref-tag::after{content:'';display:block;width:28px;height:1px;background:rgba(44,56,80,0.35);margin-top:10px}
 .pagehead h1{font-size:24px;font-weight:400;letter-spacing:0.06em;margin:10px 0 10px}
 .tool{margin:10px 0 24px;padding:18px 20px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
@@ -68,7 +68,7 @@ main{max-width:640px;margin:0 auto;padding:0 26px}
 .tool input:focus{border-color:rgba(44,56,80,0.5)}
 .tool button.go{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;padding:0 30px;border:1px solid rgba(44,56,80,0.45);border-radius:999px;background:rgba(44,56,80,0.06);color:var(--ink);font-size:15px;letter-spacing:0.18em;cursor:pointer;transition:background .3s,border-color .3s}
 .tool button.go:hover,.tool button.go:focus-visible{background:rgba(44,56,80,0.12);border-color:rgba(44,56,80,0.7);outline:none}
-.tool button.go:disabled{opacity:.45;cursor:default}
+.tool button.go:disabled{opacity:.75;cursor:default}
 .result{margin-top:16px;display:none;border-radius:8px;padding:14px 16px;font-size:14px;line-height:1.7}
 .result.ok{display:block;background:rgba(74,107,79,0.1);color:#4a6b4f;border:1px solid rgba(74,107,79,0.3)}
 .result.err{display:block;background:rgba(160,74,58,0.08);color:var(--alert);border:1px solid rgba(160,74,58,0.25)}
@@ -118,7 +118,7 @@ footer.vfoot a.vlink{display:inline-flex;align-items:center;min-height:44px;marg
     --ink: #d7cfc0;
     --ink-body: #c3b8a6;
     --ink-soft: #a29ab0;
-    --ink-faint: #7d8496;
+    --ink-faint: #8a92a6;
     --line: rgba(215, 207, 192, 0.16);
     --line-soft: rgba(215, 207, 192, 0.10);
     --card: #232a3c;
@@ -152,7 +152,7 @@ footer.vfoot a.vlink{display:inline-flex;align-items:center;min-height:44px;marg
   --ink: #d7cfc0;
   --ink-body: #c3b8a6;
   --ink-soft: #a29ab0;
-  --ink-faint: #7d8496;
+  --ink-faint: #8a92a6;
   --line: rgba(215, 207, 192, 0.16);
   --line-soft: rgba(215, 207, 192, 0.10);
   --card: #232a3c;
@@ -183,8 +183,8 @@ footer.vfoot a.vlink{display:inline-flex;align-items:center;min-height:44px;marg
   --paper-1:#e9e1cd;
   --ink:#2c3850;
   --ink-body:#3f4c66;
-  --ink-soft:#5d6a82;
-  --ink-faint:#99a1b3;
+  --ink-soft:#4f5c75;
+  --ink-faint:#556279;
   --line:rgba(44,56,80,0.16);
   --line-soft:rgba(44,56,80,0.10);
   --card:#faf6ec;
@@ -211,6 +211,7 @@ footer.vfoot a.vlink{display:inline-flex;align-items:center;min-height:44px;marg
 </style>
 </head>
 <body>
+<noscript><div style="max-width:34rem;margin:1.25rem auto;padding:1rem 1.25rem;border-radius:1rem;background:#f1e6cb;color:#7a5d2c;font:15px/1.7 system-ui,-apple-system,sans-serif"><p lang="zh-TW" style="margin:0 0 .6rem">這個頁面需要 JavaScript。你的瀏覽器關掉了它（例如 Tor 瀏覽器的「最安全」等級）。請把安全等級調回「較安全」或「標準」後重新整理。</p><p lang="en" style="margin:0 0 .6rem">This page needs JavaScript, which your browser has turned off (for example, Tor Browser's "Safest" level). Switch the security level back to "Safer" or "Standard" and reload.</p><p lang="ja" style="margin:0">このページには JavaScript が必要ですが、ブラウザでオフになっています（Tor Browser の「最大限の保護」など）。セキュリティレベルを「強力な保護」か「既定の保護」に戻して、再読み込みしてください。</p></div></noscript>
 <nav class="top" aria-label="brand">
   <a class="brand serif" href="/#intro">默·TACET</a>
   <nav class="lang-switch" aria-label="Language">
@@ -241,7 +242,7 @@ footer.vfoot a.vlink{display:inline-flex;align-items:center;min-height:44px;marg
 <main>
   <header class="pagehead">
     <span class="ref-tag" data-i="tag">索取祕密</span>
-    <h1 class="serif" data-i="h1">向對方索取一則祕密</h1>
+    <h1 class="serif" data-i="reqH1">向對方索取一則祕密</h1>
   </header>
 
   <!-- request 模式（A，裸 /sreq） -->
@@ -319,23 +320,31 @@ footer.vfoot a.vlink{display:inline-flex;align-items:center;min-height:44px;marg
     </div>
     <p class="hint" style="display:none" id="retrieve-missing"></p>
   </section>
+
+  <!-- guide face（M1：s= 在場但金鑰段缺失；不落 request 模式） -->
+  <section id="guide-sec" style="display:none">
+    <div class="tool">
+      <p class="hint warn" data-i="guide"></p>
+    </div>
+  </section>
 </main>
 
 <footer class="vfoot">
   <p id="f-power">本站由 <a id="f-intro" href="/#intro" data-base="landing" data-l="zh">默·Tacet</a> 開源技術 <a id="f-core" href="https://github.com/tacet-ink/journal-core">journal-core</a> 提供。</p>
   <a class="vlink" href="/verify" data-i="verifyLink">了解本站的建置完整性</a>
+  <a class="vlink" href="/sreq/guide/" id="guide-link" data-i="guideLink">索取祕密指南</a>
 </footer>
 
 <script>
 (function () {
   var I18N = {
     zh: {
-      tag: '索取祕密', h1: '向對方索取一則祕密',
+      tag: '索取祕密', reqH1: '向對方索取一則祕密', guideH1: '連結不完整',
       fillTag: '填寫祕密', fillH1: '填入對方向你索取的內容',
       retTag: '取件祕密', retH1: '取回你索取的祕密',
       a1: '向對方索取一則祕密（密碼、金鑰或代碼）。本頁會產生兩串連結：一串交給對方填寫，一串留給你自己取件。',
       a2: '你按下「取件」並取得內容的當下，內容就會在伺服器銷毀，無法第二次取件。對方尚未填寫時按「取件」，不會銷毀任何東西。',
-      b1: '這個服務不用帳號，但伺服器會以 IP 限流防濫用（每分鐘與 24 小時累計額度）；不是完全匿名的。',
+      b1: '這個服務不用帳號，但伺服器的限流只用 IP 推導的雜湊鍵（每分鐘與 24 小時累計額度）防濫用；不是完全匿名的。',
       c1: '填寫連結只能寫入，拿到它的人讀不到任何內容；但任何拿到它的人都能搶先填入內容。請只透過你信任的管道交給對方。',
       c2: '你輸入的內容會在這個頁面內加密，只有發出請求的人能解開。按下「送出」才會傳送；送出後無法修改或重送。',
       d1: '這兩串連結只顯示這一次。請立即複製；刷新或離開後無法再取得。弄丟取件連結，內容將永遠無法開啟。',
@@ -344,10 +353,11 @@ footer.vfoot a.vlink{display:inline-flex;align-items:center;min-height:44px;marg
       g0: '對方填寫時間：{MM/DD HH:mm}。若時間與你預期不符，內容可能不是對方填的；必要時可口頭向對方確認。',
       g1: '這個請求已無法填寫：可能已經填寫過、已過期，或不存在。',
       g2: '連結不完整或不正確，無法解開內容。',
+      guide: '連結不完整（缺少金鑰段）。請請求人重新複製完整連結（用複製鈕，勿經訊息轉手）。',
       g2burn: '內容已在伺服器銷毀，無法重試。',
       h1: '已送出。只有發出請求的人能開啟這則內容，本頁不會保存你輸入的內容。',
       h2: '對方尚未填寫。這次查詢沒有銷毀任何東西，稍後可再按「取件」。',
-      w1: '只有在你確定是誰向你要這則內容的時候才填。任何拿到這個連結的人都能填入內容。真的連結只會是 tacet.ink 或 s.tacet.ink。',
+      w1: '只有在你確定是誰向你要這則內容的時候才填。任何拿到這個連結的人都能填入內容。',
       g3: '填寫指紋：{conf_code}。取件時比對這個值，不一致代表內容可能不是預期的人填的。',
       t1: '年費層：上限 1-32000 字元、效期可選 14 天。開請求時出示年費權杖即可啟用。',
       e1: '這個請求已過期銷毀，無法再取件。',
@@ -363,15 +373,17 @@ footer.vfoot a.vlink{display:inline-flex;align-items:center;min-height:44px;marg
       cryptoerror: '瀏覽器加密環境不可用或操作失敗，請改用現代瀏覽器後重試。',
       fillinterrupted: '回應中斷：內容很可能已寫入。重新填寫會顯示 404，請勿重試；請告訴索取者用取件連結確認。',
       badrequest: '請求有誤，請稍後再試。',
-      verifyLink: '了解本站的建置完整性'
+      verifyLink: '了解本站的建置完整性',
+      guideLink: '索取祕密指南',
+      tsAria: '明暗模式', tsSystem: '跟隨系統', tsLight: '亮色', tsDark: '暗色'
     },
     en: {
-      tag: 'Secret request', h1: 'Ask someone for a secret',
+      tag: 'Secret request', reqH1: 'Ask someone for a secret', guideH1: 'Link incomplete',
       fillTag: 'Fill in a secret', fillH1: 'Fill in what they asked you for',
       retTag: 'Collect a secret', retH1: 'Collect the secret you asked for',
       a1: 'Ask someone to send you a secret (a password, key or code). This page creates two links: one for them to fill in, and one for you to collect it.',
       a2: 'The moment you press \u201cCollect\u201d and receive the content, it is destroyed on the server; it cannot be collected twice. Pressing \u201cCollect\u201d before they have filled it in destroys nothing.',
-      b1: 'No account needed; the server rate-limits by IP (per minute and per 24 hours) against abuse. This is not absolute anonymity.',
+      b1: 'No account needed; the server rate-limits abuse using only hashed keys derived from IP (per minute and per 24 hours). This is not absolute anonymity.',
       c1: 'The fill-in link can only write, and whoever holds it cannot read anything; but anyone holding it can fill it in first. Send it only through a channel you trust.',
       c2: 'What you type is encrypted on this page, and only the person who sent the request can open it. Nothing is sent until you press \u201cSend\u201d; after that it cannot be edited or resent.',
       d1: 'These two links are shown only once. Copy them now; refreshing or leaving means they cannot be recovered. If you lose the collection link, the content can never be opened.',
@@ -380,10 +392,11 @@ footer.vfoot a.vlink{display:inline-flex;align-items:center;min-height:44px;marg
       g0: 'Filled in at {MM/DD HH:mm}. If this time is not what you expected, the content may not be from the person you asked; confirm with them in person if needed.',
       g1: 'This request can no longer be filled in; it may already be filled in, expired, or not exist.',
       g2: 'The link is incomplete or incorrect; the content cannot be opened.',
+      guide: 'The link is incomplete (the key segment is missing). Ask the requester to copy the full link again (use the copy button, and do not forward it through a message).',
       g2burn: 'The content has already been destroyed on the server and cannot be retried.',
       h1: 'Sent. Only the person who sent the request can open it; this page does not keep what you typed.',
       h2: 'Not filled in yet. Nothing was destroyed by this check; press \u201cCollect\u201d again later.',
-      w1: 'Only fill this in if you are sure who is asking for it. Anyone who has this link can fill in content. The real link can only be tacet.ink or s.tacet.ink.',
+      w1: 'Only fill this in if you are sure who is asking for it. Anyone who has this link can fill in content.',
       g3: 'Fill fingerprint: {conf_code}. Compare this value when you collect; a mismatch means the content may not have been filled in by the person you expected.',
       t1: 'Annual pass: 1-32000 characters, with a 14-day expiry option. Present your annual token when creating a request to enable it.',
       e1: 'This request expired and has been destroyed; it can no longer be collected.',
@@ -399,15 +412,17 @@ footer.vfoot a.vlink{display:inline-flex;align-items:center;min-height:44px;marg
       cryptoerror: 'The browser crypto environment is unavailable or the operation failed; please retry with a modern browser.',
       fillinterrupted: 'The response was interrupted, but the content was probably saved. Refilling will show 404; please do not retry. Tell the requester to check with the collection link.',
       badrequest: 'The request was invalid; please try again shortly.',
-      verifyLink: 'Learn about this site\'s build integrity'
+      verifyLink: 'Learn about this site\'s build integrity',
+      guideLink: 'Secret request guide',
+      tsAria: 'Theme', tsSystem: 'Follow system', tsLight: 'Light', tsDark: 'Dark'
     },
     ja: {
-      tag: '秘密の依頼', h1: '相手に秘密を送ってもらう',
+      tag: '秘密の依頼', reqH1: '相手に秘密を送ってもらう', guideH1: 'リンクが不完全です',
       fillTag: '秘密の入力', fillH1: '依頼された内容を入力',
       retTag: '秘密の受け取り', retH1: '依頼した秘密を受け取る',
       a1: '相手に秘密（パスワード、鍵、コードなど）の送信を依頼します。このページは 2 つのリンクを発行します。相手が入力するためのリンクと、あなたが受け取るためのリンクです。',
       a2: '「受け取る」を押して内容を受け取った瞬間に、サーバー側で内容は破棄され、二度と受け取れません。相手がまだ入力していないときに「受け取る」を押しても、何も破棄されません。',
-      b1: 'アカウント不要。ただし、サーバーは不正利用を防ぐため IP 単位で 1 分ごと・直近 24 時間の回数制限をしています。完全な匿名ではありません。',
+      b1: 'アカウント不要。ただし、サーバーは不正利用を防ぐため、IP から導いたハッシュ鍵だけで 1 分ごと・直近 24 時間の回数制限をしています。完全な匿名ではありません。',
       c1: '入力用リンクは書き込み専用で、持っている人が内容を読むことはできません。ただし、リンクを持つ人なら誰でも先に入力できてしまいます。信頼できる経路で相手に渡してください。',
       c2: '入力した内容はこのページ内で暗号化され、依頼した人だけが開けます。「送信」を押すまで何も送られません。送信後は修正も再送もできません。',
       d1: 'この 2 つのリンクは一度しか表示されません。今すぐコピーしてください。更新や離脱後は再取得できません。受け取り用リンクをなくすと、内容は二度と開けません。',
@@ -416,10 +431,11 @@ footer.vfoot a.vlink{display:inline-flex;align-items:center;min-height:44px;marg
       g0: '入力日時：{MM/DD HH:mm}。想定と異なる日時の場合、依頼した相手以外が入力した可能性があります。必要に応じて相手に口頭で確認してください。',
       g1: 'この依頼にはもう入力できません。入力済み、期限切れ、または存在しない可能性があります。',
       g2: 'リンクが不完全か正しくありません。内容を開けません。',
+      guide: 'リンクが不完全です（鍵セグメントが欠けています）。依頼者に、完全なリンクを再度コピーするよう伝えてください（コピーボタンを使用し、メッセージでの転送は避けてください）。',
       g2burn: '内容はすでにサーバー側で破棄されており、再試行できません。',
       h1: '送信しました。依頼した人だけが内容を開けます。このページは入力内容を保存しません。',
       h2: '相手はまだ入力していません。この確認で破棄されたものはありません。後でもう一度「受け取る」を押してください。',
-      w1: '依頼者が誰であるか確かめられた場合のみ入力してください。このリンクを持っている人なら誰でも入力できます。本物のリンクは tacet.ink または s.tacet.ink だけです。',
+      w1: '依頼者が誰であるか確かめられた場合のみ入力してください。このリンクを持っている人なら誰でも入力できます。',
       g3: '入力フィンガープリント：{conf_code}。受け取る際にこの値を照合してください。一致しない場合、内容が想定した相手によるものではなかった可能性があります。',
       t1: '年間パス：1-32000 文字、有効期限 14 日を選択可能。依頼作成時に年間トークンを提示すると有効になります。',
       e1: 'この依頼は有効期限が過ぎて破棄されました。受け取ることはできません。',
@@ -433,9 +449,11 @@ footer.vfoot a.vlink{display:inline-flex;align-items:center;min-height:44px;marg
       ratelimited: '操作が速すぎます。しばらく待ってからお試しください。',
       neterror: 'サーバーに接続できません。しばらくしてからお試しください。',
       cryptoerror: 'ブラウザの暗号化環境が使えません、または操作に失敗しました。新しいブラウザで再試行してください。',
-      fillinterrupted: '応答が途中で切れましたが、内容はすでに保存されている可能性があります。再入力すると404が表示されますので、再試行しないでください。依頼者を受け取りリンクで確認するように伝えてください。',
+      fillinterrupted: '応答が途中で切れましたが、内容は高い確率で保たれています。再送信すると404が表示されますので、再試行しないでください。依頼者に、受け取りリンクで確認するよう伝えてください。',
       badrequest: 'リクエストが無効です。しばらくしてからお試しください。',
-      verifyLink: '本サイトのビルド整合性について'
+      verifyLink: '本サイトのビルド整合性について',
+      guideLink: '依頼ガイド',
+      tsAria: '明暗', tsSystem: 'システムに従う', tsLight: 'ライト', tsDark: 'ダーク'
     }
   };
   // 頁尾導流句：數字＝連結節點（0 介紹頁、1 journal-core），三語語序不同故逐語列出。
@@ -455,6 +473,27 @@ footer.vfoot a.vlink{display:inline-flex;align-items:center;min-height:44px;marg
 
   function $(id) { return document.getElementById(id); }
   function t(key) { return I18N[current][key]; }
+  function applyTsLang() {
+    var tn = document.querySelector('.theme-switch');
+    if (!tn) return;
+    var names = { system: t('tsSystem'), light: t('tsLight'), dark: t('tsDark') };
+    tn.setAttribute('aria-label', t('tsAria'));
+    tn.setAttribute('data-label-system', names.system);
+    tn.setAttribute('data-label-light', names.light);
+    tn.setAttribute('data-label-dark', names.dark);
+    var tsb = tn.querySelector('.ts-btn');
+    if (tsb) tsb.setAttribute('aria-label', t('tsAria'));
+    tn.querySelectorAll('.ts-menu button[data-theme-choice]').forEach(function (b) {
+      var v = names[b.getAttribute('data-theme-choice')];
+      if (typeof v === 'string') b.textContent = v;
+    });
+    var cur = tn.querySelector('.ts-menu button[aria-current="true"]');
+    var lb = tn.querySelector('.ts-label');
+    if (cur && lb) {
+      var v = names[cur.getAttribute('data-theme-choice')];
+      if (typeof v === 'string') lb.textContent = v;
+    }
+  }
 
   // ── 語言切換（share/secret 頁同款）──
   function persistLang(lang) {
@@ -491,19 +530,25 @@ footer.vfoot a.vlink{display:inline-flex;align-items:center;min-height:44px;marg
   });
 
   function applyLang() {
-    // 依模式選 tag/h1（request=tag/h1，fill=fillTag/fillH1，retrieve=retTag/retH1）
+    // 依模式選 tag/h1（request=tag/reqH1，fill=fillTag/fillH1，retrieve=retTag/retH1，guide=tag/guideH1）
+    // M0-b：.pagehead（ref-tag/h1）由上方 mode 映射設定，data-i 迴圈必須跳過
+    //（舊形 h1 三模式全被蓋成 t('h1')＝「已送出…」＝誤導臉）。
     var tagKey = MODE === 'fill' ? 'fillTag' : MODE === 'retrieve' ? 'retTag' : 'tag';
-    var h1Key = MODE === 'fill' ? 'fillH1' : MODE === 'retrieve' ? 'retH1' : 'h1';
+    var h1Key = MODE === 'fill' ? 'fillH1' : MODE === 'retrieve' ? 'retH1' : MODE === 'guide' ? 'guideH1' : 'reqH1';
     document.querySelector('.ref-tag').textContent = t(tagKey);
     document.querySelector('.pagehead h1').textContent = t(h1Key);
     document.querySelectorAll('[data-i]').forEach(function (el) {
+      if (el.closest('.pagehead')) return;
       var v = t(el.getAttribute('data-i'));
       if (typeof v === 'string') el.textContent = v;
     });
     document.documentElement.lang = current === 'zh' ? 'zh-TW' : current;
+    applyTsLang();
     document.querySelectorAll('footer.vfoot a[data-l]').forEach(function (a) {
       a.setAttribute('href', current === 'en' ? '/en/#intro' : current === 'ja' ? '/ja/#intro' : '/#intro');
     });
+    var gl = $('guide-link');
+    if (gl) gl.setAttribute('href', current === 'en' ? '/sreq/guide/en/' : current === 'ja' ? '/sreq/guide/ja/' : '/sreq/guide/');
     var foot = $('f-power'), footLinks = [$('f-intro'), $('f-core')];
     while (foot.firstChild) foot.removeChild(foot.firstChild);
     FOOT[current].forEach(function (part) {
@@ -613,7 +658,9 @@ footer.vfoot a.vlink{display:inline-flex;align-items:center;min-height:44px;marg
     } catch (e) { fallback(); }
   }
 
-  // ── 模式判定（fragment 鍵：#p=＝fill、#k=＝retrieve、皆無＝request；query 帶 s/t）──
+  // ── 模式判定（金鑰段：query p=（M2 新形）或 fragment #p=（舊形相容）＝fill；
+  //   fragment #k=＝retrieve（私鑰段 fragment-only、永不進 query）；s= 在場但金鑰段
+  //   缺失＝guide 導引臉（不落 request 模式）；s= 與金鑰段皆無＝request；query 帶 s/t）──
   var params = new URLSearchParams(location.search);
   var slotId = (params.get('s') || '').trim();
   if (/^[0-9a-fA-F]{32}$/.test(slotId)) slotId = slotId.toLowerCase();
@@ -621,7 +668,11 @@ footer.vfoot a.vlink{display:inline-flex;align-items:center;min-height:44px;marg
   var fragKey = '', fragVal = '';
   if (location.hash.indexOf('#p=') === 0) { fragKey = 'p'; fragVal = location.hash.slice(3); }
   else if (location.hash.indexOf('#k=') === 0) { fragKey = 'k'; fragVal = location.hash.slice(3); }
-  var MODE = fragKey === 'p' ? 'fill' : fragKey === 'k' ? 'retrieve' : 'request';
+  // M2：公鑰段 query 傳遞（fill 連結 p= 段；公鑰 server 已持有＝零隱私、query 不被訊息剝落）。
+  // 舊形 fragment #p= 保向下相容；兩者在場 query 勝出（決定性面）。
+  var qPub = (params.get('p') || '').trim();
+  if (qPub && fragKey !== 'k') { fragKey = 'p'; fragVal = qPub; }
+  var MODE = fragKey === 'p' ? 'fill' : fragKey === 'k' ? 'retrieve' : slotId ? 'guide' : 'request';
 
   var aPubJwk = null;      // fill 端：A 公鑰 JWK（#p=）
   var aPrivKey = null;     // retrieve 端：A 私鑰 CryptoKey（#k=）
@@ -690,8 +741,12 @@ footer.vfoot a.vlink{display:inline-flex;align-items:center;min-height:44px;marg
       if (!res.ok) { showErr('req-result', 'neterror'); return; }
       var data;
       try { data = await res.json(); } catch (e) { showErr('req-result', 'badrequest'); return; }
-      // 正典路徑（server 不出 fragment）；頁內接 #p=（公鑰）／#k=（私鑰）。私鑰只存本頁記憶體。
-      var fillLink = location.origin + data.fill_url + '#p=' + bytesToB64url(new TextEncoder().encode(JSON.stringify(pubJwk)));
+      // 正典路徑（server 不出 fragment）。M2：fill 連結公鑰段已由 fill_url query p= 承載
+      //（公鑰 server 已持有＝零隱私；query 不被訊息轉手剝落）；不重接 #p=（防連結金鑰段重複）。
+      // 舊形 server 回應（fill_url 無 p= 段）維持接 #p= 的向下相容回退。私鑰恆 fragment-only（#k=）＋本頁記憶體。
+      var fillUrl = data.fill_url;
+      if (!/[?&]p=/.test(fillUrl)) fillUrl += '#p=' + bytesToB64url(new TextEncoder().encode(JSON.stringify(pubJwk)));
+      var fillLink = location.origin + fillUrl;
       var retrieveLink = location.origin + data.retrieve_url + '#k=' + bytesToB64url(new TextEncoder().encode(JSON.stringify(privJwk)));
       $('req-fill').value = fillLink;
       $('req-retrieve').value = retrieveLink;
@@ -883,7 +938,9 @@ footer.vfoot a.vlink{display:inline-flex;align-items:center;min-height:44px;marg
         $('fill-missing').textContent = t('g2');
         $('fill-missing').style.display = 'block';
       }
-      if (!$('fill-missing').style.display) $('fill-tool').style.display = 'block';
+      // M0-a：顯示條件＝「fill-missing 未顯示」（!== 'block'）。舊形 !style.display 讀到
+    // markup 自帶 inline display:none → 恆 false → 輸入框從未亮過（headless 探針實錘）。
+    if ($('fill-missing').style.display !== 'block') $('fill-tool').style.display = 'block';
     }
   } else if (MODE === 'retrieve') {
     $('retrieve-sec').style.display = 'block';
@@ -905,6 +962,10 @@ footer.vfoot a.vlink{display:inline-flex;align-items:center;min-height:44px;marg
         }
       })();
     }
+  } else if (MODE === 'guide') {
+    // M1 導引臉：s=（或 s=+t=）在場但金鑰段缺失（fragment 經訊息轉手被剝落）；
+    // 不落 request 模式（那面會讓收件人誤建新請求）；指引重取完整連結。
+    $('guide-sec').style.display = 'block';
   }
 
   retEye = $('retrieve-eye');
