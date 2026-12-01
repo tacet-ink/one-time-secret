@@ -22,9 +22,9 @@
 <meta name="twitter:description" content="默·Tacet 索取祕密：向對方索取一則祕密，產生兩串連結（對方填寫、你取件）。密文在你的公鑰下加密，伺服器只存密文。" />
 <meta name="twitter:image" content="https://tacet.ink/og-sreq-ff76229165.jpg" />
 <script>
-/* 明暗偏好前導（2026-09-15，kanban t_44a227eb）：渲染前設 data-theme，零 FOUC。
+/* 明暗偏好前導（2026-09-15）：渲染前設 data-theme，零 FOUC。
    讀 localStorage 'tacet_theme'（light|dark）；缺省＝跟隨系統＝不落屬性，
-   純媒體查詢接管（與 app 殼 t_fdde9ba8 同構母型；19 頁逐位元組相同＝單一 hash）。 */
+   純媒體查詢接管（與 app 殼 同構母型；逐位元組相同＝單一 hash）。 */
 (function () {
   try {
     var t = localStorage.getItem('tacet_theme');
@@ -973,7 +973,7 @@ footer.vfoot a.vlink{display:inline-flex;align-items:center;min-height:44px;marg
 })();
 </script>
 <script>
-/* 明暗三態 menu（2026-09-15，kanban t_44a227eb）：對位 app theme.ts 母型。
+/* 明暗三態 menu（2026-09-15）：對位 app theme.ts 母型。
    缺省＝跟隨系統：移除屬性＋清儲存；label 與三態文案從 DOM data-label-* 讀
    （腳本跨頁逐字共用＝單一 hash）。選後不收合＝即時預覽（app 母型同款）。
    theme-color 同步：亮暗兩行 meta 是媒體查詢態，手動態以單 meta（無 media）
