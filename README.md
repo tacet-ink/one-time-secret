@@ -2,7 +2,7 @@
 
 One-time secrets for [默·Tacet](https://tacet.ink) (Tacet): read-once,
 zero-knowledge secret sharing pages, published here for verification.
-The family has two pages: *send a secret* (`/secret`) and *request a
+There are two pages: *send a secret* (`/secret`) and *request a
 secret* (`/sreq`, published 2026-10-28).
 
 ## What is in this repo
@@ -32,12 +32,12 @@ here are the hashes of what actually ships.
   without the key that accompanied it.
 
 The second page, *request a secret* (`/sreq`), works in the other
-direction: the recipient opens a fill-in link, enters the secret, and
-the page encrypts it in their browser against a public key, so the
-server only ever handles ciphertext. Verify it the same way:
-`sha256sum -c SHA256SUMS` after a fresh clone, or curl the raw
-`sreq.html` from GitHub and compare the value against its line in the
-manifest.
+direction: someone who needs a secret sends a fill-in link to the person
+who holds it. That person types the secret into the page, which encrypts
+it in their browser with the requester's public key, so the server only
+ever handles ciphertext. Check `sreq.html` the same way as `secret.html`
+(see Verification). To check the pages tacet.ink is serving right now
+against this manifest, run `npx -y @tacet-ink/journal-cli verify`.
 
 Live instances: [tacet.ink/secret](https://tacet.ink/secret) and
 [tacet.ink/sreq](https://tacet.ink/sreq).
@@ -60,19 +60,16 @@ curl -fsSL https://raw.githubusercontent.com/tacet-ink/one-time-secret/main/secr
 
 and compare the value against the `secret.html` line in `SHA256SUMS`.
 
-**Honest boundary.** This is a top-level page: its inline scripts are
-part of the page itself, and the page ships **no SRI** (subresource
+**Honest boundary.** These are top-level pages: their inline scripts are
+part of each page, and neither page ships **SRI** (subresource
 integrity) on any external subresource. The SHA-256 manifest therefore
 verifies the page bytes as distributed; it does not verify anything
 beyond them.
 
-## Both pages
+## Built on
 
-The *request a secret* page is in this repo as `sreq.html` (published
-2026-10-28). Both pages are kept byte-identical to their deployed
-forms, and the cryptographic primitives the family is built on live in
-the public [journal-core](https://github.com/tacet-ink/journal-core)
-repository.
+The cryptographic primitives both pages use live in the public
+[journal-core](https://github.com/tacet-ink/journal-core) repository.
 
 ## License
 
