@@ -673,6 +673,19 @@ footer.vfoot a.vlink{display:inline-flex;align-items:center;min-height:44px;marg
   var qPub = (params.get('p') || '').trim();
   if (qPub && fragKey !== 'k') { fragKey = 'p'; fragVal = qPub; }
   var MODE = fragKey === 'p' ? 'fill' : fragKey === 'k' ? 'retrieve' : slotId ? 'guide' : 'request';
+  // 片段清理：只在內容成功顯示（retReveal＋meta）那刻清一次 #k=（query 原樣保留）；載入期不清、
+  // 429／網路錯／尚未填寫等可重試態不清。同刻寫分頁級標記：清後重整（s 在、k 缺）不落導引臉，
+  // 改落取件模式的 404 終局臉（頁題與錯誤框同自然 404）；fill 模式與裸 /sreq 不查標記。
+  var GONE_KEY = 'tacet_sreq_gone:';
+  function dropKeyFragment() {
+    try { sessionStorage.setItem(GONE_KEY + slotId, '1'); } catch (e) {}
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  }
+  var retGone = false;
+  if (MODE === 'guide') {
+    try { retGone = sessionStorage.getItem(GONE_KEY + slotId) === '1'; } catch (e) { retGone = false; }
+    if (retGone) MODE = 'retrieve';
+  }
 
   var aPubJwk = null;      // fill 端：A 公鑰 JWK（#p=）
   var aPrivKey = null;     // retrieve 端：A 私鑰 CryptoKey（#k=）
@@ -908,6 +921,7 @@ footer.vfoot a.vlink{display:inline-flex;align-items:center;min-height:44px;marg
         if (retConfCode) $('retrieve-conf').textContent = t('g3').replace('{conf_code}', retConfCode);
       }
       revealed = true;
+      dropKeyFragment();
     } catch (e) {
       // MINOR-1 (r2)：非 fetch 錯誤（頁內加密／context 型）；burned=true（已 200）保守面維持 g2。
       showErr('retrieve-result', burned ? 'g2' : 'cryptoerror');
@@ -942,6 +956,13 @@ footer.vfoot a.vlink{display:inline-flex;align-items:center;min-height:44px;marg
     // markup 自帶 inline display:none → 恆 false → 輸入框從未亮過（headless 探針實錘）。
     if ($('fill-missing').style.display !== 'block') $('fill-tool').style.display = 'block';
     }
+  } else if (MODE === 'retrieve' && retGone) {
+    // 本分頁已取件過（片段已清）：重整落 404 終局臉（同 retrieve-go 404 分支），零請求。
+    $('retrieve-sec').style.display = 'block';
+    $('retrieve-tool').style.display = 'block';
+    showErr('retrieve-result', 'e2');
+    terminal = true;
+    $('retrieve-go').disabled = true;
   } else if (MODE === 'retrieve') {
     $('retrieve-sec').style.display = 'block';
     // 前驗 #k=（A 私鑰 JWK）：b64url 可解→JSON 可解→importKey(['deriveKey']) 三關過才放行取件；否則 G2、零請求。
