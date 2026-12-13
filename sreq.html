@@ -373,6 +373,7 @@ footer.vfoot a.vlink{display:inline-flex;align-items:center;min-height:44px;marg
       cryptoerror: '瀏覽器加密環境不可用或操作失敗，請改用現代瀏覽器後重試。',
       fillinterrupted: '回應中斷：內容很可能已寫入。重新填寫會顯示 404，請勿重試；請告訴索取者用取件連結確認。',
       badrequest: '請求有誤，請稍後再試。',
+      pubmismatch: '伺服器回傳的公鑰和這個頁面產生的不一樣，所以沒有顯示連結。請重新整理頁面再試一次；如果還是這樣，請先不要用這個頁面索取祕密。',
       verifyLink: '了解本站的建置完整性',
       guideLink: '索取祕密指南',
       tsAria: '明暗模式', tsSystem: '跟隨系統', tsLight: '亮色', tsDark: '暗色'
@@ -412,6 +413,7 @@ footer.vfoot a.vlink{display:inline-flex;align-items:center;min-height:44px;marg
       cryptoerror: 'The browser crypto environment is unavailable or the operation failed; please retry with a modern browser.',
       fillinterrupted: 'The response was interrupted, but the content was probably saved. Refilling will show 404; please do not retry. Tell the requester to check with the collection link.',
       badrequest: 'The request was invalid; please try again shortly.',
+      pubmismatch: 'The public key in the server\'s response does not match the one this page created, so no links are shown. Reload the page and try again. If it happens again, do not use this page to ask for secrets for now.',
       verifyLink: 'Learn about this site\'s build integrity',
       guideLink: 'Secret request guide',
       tsAria: 'Theme', tsSystem: 'Follow system', tsLight: 'Light', tsDark: 'Dark'
@@ -451,6 +453,7 @@ footer.vfoot a.vlink{display:inline-flex;align-items:center;min-height:44px;marg
       cryptoerror: 'ブラウザの暗号化環境が使えません、または操作に失敗しました。新しいブラウザで再試行してください。',
       fillinterrupted: '応答が途中で切れましたが、内容は高い確率で保たれています。再送信すると404が表示されますので、再試行しないでください。依頼者に、受け取りリンクで確認するよう伝えてください。',
       badrequest: 'リクエストが無効です。しばらくしてからお試しください。',
+      pubmismatch: 'サーバーの応答に含まれる公開鍵が、このページで作成したものと一致しないため、リンクを表示していません。ページを再読み込みして、もう一度お試しください。それでも表示される場合は、当面このページで秘密を依頼しないでください。',
       verifyLink: '本サイトのビルド整合性について',
       guideLink: '依頼ガイド',
       tsAria: '明暗', tsSystem: 'システムに従う', tsLight: 'ライト', tsDark: 'ダーク'
@@ -588,6 +591,26 @@ footer.vfoot a.vlink{display:inline-flex;align-items:center;min-height:44px;marg
     return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
 
+  // ── M2：確認碼兩端各自本機計算（伺服器零參與）──
+  // SHA-256（填寫端臨時公鑰 65B ‖ slot_id 16B）取前 10 bytes（80 位元）→
+  // Crockford base32 16 字元、分 4 組（XXXX-XXXX-XXXX-XXXX）。輸入面：請求端＝取回
+  // 密文前 65 bytes（臨時公鑰）；填寫端＝自己的臨時公鑰。slot_id 兩端各自連結取得、
+  // 開啟後伺服器不能事後改（路由主鍵）；臨時公鑰一換（伺服器換密文／代填）兩端碼必不同。
+  // server 回傳的 conf_code 只給舊頁面用，新頁永不讀取。
+  var CROCKFORD = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  async function localConfCode(ephPubRaw, slotIdHex) {
+    var input = new Uint8Array(81);
+    input.set(ephPubRaw, 0);
+    for (var i = 0; i < 16; i++) input[65 + i] = parseInt(slotIdHex.slice(i * 2, i * 2 + 2), 16);
+    var digest = new Uint8Array(await crypto.subtle.digest('SHA-256', input));
+    var out = '', acc = 0, bits = 0;
+    for (var b = 0; b < 10; b++) {
+      acc = (acc << 8) | digest[b]; bits += 8;
+      while (bits >= 5) { out += CROCKFORD[(acc >>> (bits - 5)) & 31]; bits -= 5; }
+    }
+    return out.slice(0, 4) + '-' + out.slice(4, 8) + '-' + out.slice(8, 12) + '-' + out.slice(12, 16);
+  }
+
   // ── jr5e. 加密/解密（兩步 deriveKey；與 KAT form C 同形）──
   function aadOf(slotId) { return new TextEncoder().encode(AADP + slotId); }
   function hkdfParams(salt, slotId) { return { name: 'HKDF', hash: 'SHA-256', salt: salt, info: aadOf(slotId), length: 256 }; }
@@ -604,7 +627,9 @@ footer.vfoot a.vlink{display:inline-flex;align-items:center;min-height:44px;marg
     var ctTag = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv, additionalData: aad }, aesKey, new TextEncoder().encode(text)));
     var blob = new Uint8Array(65 + 12 + ctTag.length);
     blob.set(ephPubRaw, 0); blob.set(iv, 65); blob.set(ctTag, 77);
-    return CIPHER + bytesToB64url(blob);
+    // M2：連臨時公鑰 raw 一併回傳：fill 端確認碼本機計算（localConfCode）；
+    // server 回傳的 conf_code 只給舊頁面用，新頁永不讀取。
+    return { cipher: CIPHER + bytesToB64url(blob), ephPubRaw: ephPubRaw };
   }
   // retrieve 端（A）：以 A 私鑰解開 blob；blob 內 eph_pub 65B 解析成 JWK 再 import（WebCrypto 不收 raw ECDH 公鑰）。
   async function openBlobWithApriv(aPrivKey, cipher, slotId) {
@@ -754,13 +779,47 @@ footer.vfoot a.vlink{display:inline-flex;align-items:center;min-height:44px;marg
       if (!res.ok) { showErr('req-result', 'neterror'); return; }
       var data;
       try { data = await res.json(); } catch (e) { showErr('req-result', 'badrequest'); return; }
-      // 正典路徑（server 不出 fragment）。M2：fill 連結公鑰段已由 fill_url query p= 承載
-      //（公鑰 server 已持有＝零隱私；query 不被訊息轉手剝落）；不重接 #p=（防連結金鑰段重複）。
-      // 舊形 server 回應（fill_url 無 p= 段）維持接 #p= 的向下相容回退。私鑰恆 fragment-only（#k=）＋本頁記憶體。
-      var fillUrl = data.fill_url;
-      if (!/[?&]p=/.test(fillUrl)) fillUrl += '#p=' + bytesToB64url(new TextEncoder().encode(JSON.stringify(pubJwk)));
-      var fillLink = location.origin + fillUrl;
-      var retrieveLink = location.origin + data.retrieve_url + '#k=' + bytesToB64url(new TextEncoder().encode(JSON.stringify(privJwk)));
+      // 正典路徑（server 不出 fragment）。M2：請求端一律用本機公鑰組 p=：
+      // server 回傳 fill_url 帶 p= 時先解碼比對本機公鑰（kty/crv/x/y）；不同＝被入侵／
+      // 代填面：不顯示任何連結、顯示錯誤（pubmismatch）。比對通過後 p= 仍以本機公鑰
+      // 重組（本機面決定律）。舊形 server（fill_url 無 p=）維持接 #p= 的向下相容回退。
+      // 私鑰恆 fragment-only（#k=）＋本頁記憶體。
+      // F1（r4 修正輪）：p= 偵測改用與頁面消費面同一解碼器（URLSearchParams.getAll）：regex 面
+      // 只認字面 p=、漏掉百分號編碼形（%70=）與多重 p= 形＝繞過面（頁面消費面 URLSearchParams
+      // 取第一筆＝query 勝出，伺服器可用編碼形夾帶別把金鑰）。getAll 列舉全部形：兩筆以上＝
+      // pubmismatch 零連結；顯示連結一律本機重組，伺服器路徑/query 結構零回顯（slot 取
+      // data.slot_id、驗形＋交叉比對見下方 F10/F11 段）。
+      var localP = bytesToB64url(new TextEncoder().encode(JSON.stringify(pubJwk)));
+      var fillU = null;
+      try { fillU = new URL(data.fill_url, location.origin); } catch (e) { fillU = null; }
+      if (!fillU) { showErr('req-result', 'badrequest'); return; }
+      var pList = fillU.searchParams.getAll('p');
+      if (pList.length > 1) { showErr('req-result', 'pubmismatch'); return; }
+      if (pList.length === 1) {
+        var srvJwk = null;
+        try { srvJwk = JSON.parse(new TextDecoder().decode(b64urlToBytes(pList[0]))); } catch (e) { srvJwk = null; }
+        if (!srvJwk || srvJwk.kty !== pubJwk.kty || srvJwk.crv !== pubJwk.crv || srvJwk.x !== pubJwk.x || srvJwk.y !== pubJwk.y) {
+          showErr('req-result', 'pubmismatch');
+          return;
+        }
+      }
+      // F10/F11（r5 修正輪）：取件連結一律本機重組：路徑寫死 '/sreq/?s='（同源
+      // /api/* 由 worker 提供，「retrieve_url 同源」不是可信判準），slot/token
+      // 驗形（slot＝32 字小寫 hex、token＝43 字 b64url）並與 fill_url／retrieve_url
+      // 的 s= 交叉比對；伺服器 retrieve_url 結構零回顯（被入侵伺服器回
+      // '@evil.example/x' 等 host-steering 形會經 userinfo／子網域轉導把 #k= 私鑰
+      // 送進對方頁：驗不合＝錯誤面、零連結顯示）。
+      var slotR = String(data.slot_id || '').trim().toLowerCase();
+      var tokenR = String(data.token || '');
+      if (!/^[0-9a-f]{32}$/.test(slotR) || !/^[A-Za-z0-9_-]{43}$/.test(tokenR)) { showErr('req-result', 'badrequest'); return; }
+      var retU = null;
+      try { retU = new URL(data.retrieve_url, location.origin); } catch (e) { retU = null; }
+      if (!retU || (retU.searchParams.get('s') || '') !== slotR || (fillU.searchParams.get('s') || '').trim().toLowerCase() !== slotR) {
+        showErr('req-result', 'badrequest');
+        return;
+      }
+      var fillLink = location.origin + '/sreq/?s=' + encodeURIComponent(slotR) + (pList.length === 1 ? '&p=' + localP : '#p=' + localP);
+      var retrieveLink = location.origin + '/sreq/?s=' + encodeURIComponent(slotR) + '&t=' + encodeURIComponent(tokenR) + '#k=' + bytesToB64url(new TextEncoder().encode(JSON.stringify(privJwk)));
       $('req-fill').value = fillLink;
       $('req-retrieve').value = retrieveLink;
       $('req-out').className = 'result ok';
@@ -796,13 +855,13 @@ footer.vfoot a.vlink{display:inline-flex;align-items:center;min-height:44px;marg
     try {
       // 揭示前零請求：按送出才 importKey(A.pub) → 封裝 → POST。
       var aPubKey = await importEcdhPub(aPubJwk);
-      var blob = await sealToApub(aPubKey, text, slotId);
+      var sealed = await sealToApub(aPubKey, text, slotId);
       var res;
       try {
         res = await fetch('/api/sreq/fill?s=' + slotId, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ciphertext: blob })
+          body: JSON.stringify({ ciphertext: sealed.cipher })
         });
       } catch (e) {
         // MINOR-1 (r2)：僅 fetch 拒絕算網路錯誤。
@@ -812,10 +871,10 @@ footer.vfoot a.vlink{display:inline-flex;align-items:center;min-height:44px;marg
       if (res.status === 404) { showErr('fill-result', 'g1'); fillDone = true; return; }
       if (res.status === 429) { showErr('fill-result', 'ratelimited'); return; }
       if (!res.ok) { showErr('fill-result', 'badrequest'); return; }
-      var data;
-      try { data = await res.json(); } catch (e) { showErr('fill-result', 'fillinterrupted'); fillDone = true; return; }
-      // 成功：H1＋G3（確認碼）。清空＋丟棄臨時私鑰（sealToApub 內作用域即棄）。
-      fillConfCode = typeof data.conf_code === 'string' ? data.conf_code : '';
+      try { await res.json(); } catch (e) { showErr('fill-result', 'fillinterrupted'); fillDone = true; return; }
+      // 成功：H1＋G3（確認碼；M2：兩端本機計算，輸入＝本次填寫的臨時公鑰；
+      // server 回傳的 conf_code 只給舊頁面用，新頁永不讀取）。清空＋丟棄臨時私鑰（sealToApub 內作用域即棄）。
+      fillConfCode = await localConfCode(sealed.ephPubRaw, slotId);
       $('fill-result').className = 'result ok';
       $('fill-result').textContent = t('h1');
       $('fill-out').className = 'result ok';
@@ -914,7 +973,9 @@ footer.vfoot a.vlink{display:inline-flex;align-items:center;min-height:44px;marg
       }
       retReveal(plain);
       retWrittenAt = typeof data.written_at === 'number' ? data.written_at : 0;
-      retConfCode = typeof data.conf_code === 'string' ? data.conf_code : '';
+      // M2：確認碼本機計算：輸入＝取回密文前 65 bytes（填寫端臨時公鑰）。
+      // server 回傳的 conf_code 只給舊頁面用，這裡永不讀取。
+      retConfCode = await localConfCode(b64urlToBytes(cipher.slice(CIPHER.length)).slice(0, 65), slotId);
       if (retWrittenAt || retConfCode) {
         $('retrieve-meta').style.display = '';
         if (retWrittenAt) $('retrieve-time').textContent = t('g0').replace('{MM/DD HH:mm}', fmtTime(retWrittenAt));
