@@ -465,8 +465,12 @@ footer.vfoot a.vlink{display:inline-flex;align-items:center;min-height:44px;marg
     en: ['Powered by the open-source ', 1, ' from ', 0, '.'],
     ja: ['本サイトは ', 0, ' のオープンソース技術 ', 1, ' で提供']
   };
-  var current = (navigator.language || '').toLowerCase().indexOf('ja') === 0 ? 'ja'
+  var urlLang = '';
+  try { urlLang = new URLSearchParams(location.search).get('lang') || ''; } catch (e) {}
+  var current = (urlLang === 'zh' || urlLang === 'en' || urlLang === 'ja') ? urlLang
+    : (navigator.language || '').toLowerCase().indexOf('ja') === 0 ? 'ja'
     : (navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+  /* 初始語系只吃網址 lang 參數（白名單 zh|en|ja，非法值忽略）與 navigator（讀者導向頁）：lang 只決定初始顯示，不寫入 cookie/localStorage；自家 menu 寫入的偏好不進初始判定。 */
 
   // 密文契約（jr5e. 家族，與後端 lib/sreq 同值；R1 問 2 KAT 定值為準）：
   // 前綴 jr5e.、AAD/HKDF info 域 jr5e:<slot_id>、eph_pub 65B 未壓縮點、iv 12B、AES-256-GCM。
